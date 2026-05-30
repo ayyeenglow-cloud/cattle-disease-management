@@ -1,0 +1,224 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Calculus in Animal Husbandry: Cattle Fever Dynamics</title>
+<script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body class="bg-gray-50 text-gray-800 font-sans min-h-screen">
+
+<header class="bg-emerald-800 text-white py-6 shadow-md">
+<div class="max-w-6xl mx-auto px-4">
+<span class="text-xs font-semibold uppercase tracking-wider bg-emerald-700 px-2.5 py-1 rounded-md">SFH: Animal Husbandry Technology Application</span>
+<h1 class="text-3xl font-extrabold mt-2">Derivatives $f'(x)$ in Livestock Health Monitoring</h1>
+<p class="text-emerald-100 text-sm mt-1">Analyzing Bovine Thermal Spikes & Infectious Disease Progression in Malaysia</p>
+</div>
+</header>
+
+<main class="max-w-6xl mx-auto px-4 py-8 grid grid-cols-1 lg:grid-cols-3 gap-8">
+
+<div class="lg:col-span-1 space-y-6">
+<div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+<h2 class="text-xl font-bold text-gray-900 border-b pb-2 mb-3">Malaysian Bioscience Context</h2>
+<p class="text-sm text-gray-600 leading-relaxed mb-3">
+In local Malaysian feedlots, managing outbreaks of <strong>Foot and Mouth Disease (FMD)</strong> or <strong>Bovine Respiratory Disease (BRD)</strong> is a critical challenge for sustainability and achieving the national Self-Sufficiency Ratio (SSR) targets.
+</p>
+<p class="text-sm text-gray-600 leading-relaxed">
+Early clinical presentation involves a sharp spike in a animal's body temperature up to 41°C. By tracking temperature trends over time ($x$ in days), animal technology experts use <strong>derivatives</strong> to find the exact moment the infection multiplies fastest, triggering early isolated medical protocols before widespread farm losses occur.
+</p>
+<div class="mt-3 text-xs text-gray-400 italic">
+Data profiles adapted from: Malaysian Veterinary Protocol (DVS) & Department of Veterinary Services Malaysia.
+</div>
+</div>
+
+<div class="bg-emerald-50 p-6 rounded-xl border border-emerald-100">
+<h3 class="text-lg font-bold text-emerald-900 mb-2">Mathematical Modeling</h3>
+<p class="text-xs text-emerald-800 mb-4">The core dynamic of a 10-day viral cycle modeled through a cubic polynomial framework:</p>
+
+<div class="space-y-4 font-mono text-xs bg-white p-4 rounded-lg border border-emerald-200">
+<div>
+<span class="block text-gray-500 font-sans font-semibold">Temperature Function $f(x)$:</span>
+<div class="text-sm font-bold text-gray-800 my-1">
+f(x) = -0.015x³ + 0.2x² - 0.45x + 38.5
+</div>
+<span class="text-gray-400 font-sans block">Yields expected core body temp in °C at day $x$. Base temp is 38.5°C.</span>
+</div>
+<hr class="border-gray-100">
+<div>
+<span class="block text-emerald-700 font-sans font-semibold">First Derivative $f'(x)$ (Rate of Change):</span>
+<div class="text-sm font-bold text-emerald-700 my-1">
+f'(x) = -0.045x² + 0.4x - 0.45
+</div>
+<span class="text-gray-400 font-sans block">Calculates speed of temperature variance in °C per day.</span>
+</div>
+</div>
+</div>
+</div>
+
+<div class="lg:col-span-2 space-y-6">
+<div class="bg-white p-6 rounded-xl shadow-sm border border-gray-100">
+<div class="flex flex-col sm:flex-row justify-between items-start sm:items-center mb-4">
+<div>
+<h2 class="text-xl font-bold text-gray-900">Bovine Temperature Progression Timeline</h2>
+<p class="text-xs text-gray-500">Click any interactive node on the grid lines to calculate instantaneous derivatives.</p>
+</div>
+<span class="mt-2 sm:mt-0 text-xs font-semibold px-2.5 py-1 bg-amber-100 text-amber-800 rounded-full animate-pulse">Interactive Simulation</span>
+</div>
+
+<div class="relative min-h-[300px] w-full">
+<canvas id="healthChart"></canvas>
+</div>
+</div>
+
+<div id="analyticalPanel" class="bg-slate-900 text-white p-6 rounded-xl shadow-lg border border-slate-800 transition-all duration-300">
+<div id="panelPrompt" class="text-center py-4 text-slate-400 text-sm">
+<svg class="w-8 h-8 mx-auto mb-2 opacity-60 animate-bounce" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 15l-2 5L9 9l11 4-5 2zm0 0l5 5M7.188 2.239l.777 2.897M5.136 7.965l-2.898-.777M13.95 4.05l-2.122 2.122m-5.657 5.656l-2.12 2.122"></path></svg>
+Select any observation plot marker point on the graph above to execute derivative calculations.
+</div>
+
+<div id="panelOutput" class="hidden">
+<div class="flex flex-wrap justify-between items-center border-b border-slate-700 pb-3 mb-4">
+<div>
+<h4 class="text-xs uppercase tracking-widest text-slate-400 font-semibold">Instantaneous Bio-Metrics Reading</h4>
+<div class="text-xl font-bold text-emerald-400" id="outDay">Day 0</div>
+</div>
+<div class="flex gap-4 mt-2 sm:mt-0">
+<div class="bg-slate-800 px-3 py-2 rounded border border-slate-700">
+<span class="block text-[10px] text-slate-400">Core Temp $f(x)$</span>
+<span class="text-sm font-mono font-bold" id="outTemp">38.50 °C</span>
+</div>
+<div class="bg-slate-800 px-3 py-2 rounded border border-slate-700">
+<span class="block text-[10px] text-emerald-400">Rate $f'(x)$</span>
+<span class="text-sm font-mono font-bold text-emerald-400" id="outDeriv">+0.00 °C/day</span>
+</div>
+</div>
+</div>
+<div>
+<h5 class="text-xs font-semibold text-amber-400 uppercase tracking-wide mb-1">Layman / Husbandry Diagnostics Explainer:</h5>
+<p id="outExplainer" class="text-sm text-slate-300 leading-relaxed">Selecting data...</p>
+</div>
+</div>
+</div>
+</div>
+
+</main>
+
+<footer class="bg-gray-100 border-t border-gray-200 mt-12 py-6">
+<div class="max-w-6xl mx-auto px-4 text-center text-xs text-gray-500">
+Automated Mathematical Modeling Engine • Prepared for Malaysian Precision Agriculture Integration.
+</div>
+</footer>
+
+<script>
+// Generate realistic 10-day discrete data markers
+const operationalDays = Array.from({length: 11}, (_, i) => i);
+
+// Equation components f(x) = -0.015x³ + 0.2x² - 0.45x + 38.5
+const getTemperature = (x) => (-0.015 * Math.pow(x, 3)) + (0.2 * Math.pow(x, 2)) - (0.45 * x) + 38.5;
+
+// Derivative components f'(x) = -0.045x² + 0.4x - 0.45
+const getDerivative = (x) => (-0.045 * Math.pow(x, 2)) + (0.4 * x) - 0.45;
+
+const temperatureDataPoints = operationalDays.map(day => getTemperature(day).toFixed(2));
+
+// Generate tailored biological interpretation metrics based on calculated derivative range outputs
+function generateInterpretation(day, derivative, temp) {
+if (day === 0) {
+return "Baseline status. The bovine displays standard vital markers. The negative entry rate implies mild evening temperature leveling often noted in tropical ventilation environments.";
+}
+if (derivative > 0.2) {
+return `<strong>Critical Acute Phase Activation:</strong> The temperature is mounting at a dangerous speed of ${derivative.toFixed(2)}°C per day. The viral agent or respiratory stressor is overriding the animal's natural cooling systems. Immediate therapeutic administration or quarantine partition is highly recommended.`;
+}
+if (derivative > 0 && derivative <= 0.2) {
+return `<strong>Early/Peak Fever Plateau:</strong> The fever curve is losing vertical trajectory momentum, approaching its maximum spike threshold around ~${temp.toFixed(1)}°C. Metabolic strain is currently extreme, and milk production yield or feed conversion capacity will experience sharp performance lag.`;
+}
+if (derivative < 0 && derivative >= -0.25) {
+return "<strong>Convalescent Entry Transition:</strong> The negative rate signifies body heat reduction. The biological system of the cow is successfully managing or neutralizing stress elements. Physical monitoring should shift toward rumen motility rehabilitation support.";
+}
+if (derivative < -0.25) {
+return `<strong>Rapid Recovery Recovery Path:</strong> The system is flushing down heat values safely at ${Math.abs(derivative).toFixed(2)}°C per day. This shows positive clinical responsiveness to anti-inflammatory compounds or cellular heat stabilization, moving quickly back toward standard farm asset baselines.`;
+}
+return "Stable state monitoring window context.";
+}
+
+// Initialize and draw the animated ChartJS graph
+const drawingContext = document.getElementById('healthChart').getContext('2d');
+const livestockChart = new Chart(drawingContext, {
+type: 'line',
+data: {
+labels: operationalDays.map(d => `Day ${d}`),
+datasets: [{
+label: 'Core Internal Temperature (°C)',
+data: temperatureDataPoints,
+borderColor: '#047857', // Emerald 700
+borderWidth: 3,
+backgroundColor: 'rgba(4, 120, 87, 0.08)',
+fill: true,
+tension: 0.35,
+pointBackgroundColor: '#10b981',
+pointBorderColor: '#fff',
+pointBorderWidth: 2,
+pointRadius: 6,
+pointHoverRadius: 9,
+pointHoverBackgroundColor: '#dc2626', // Highlight red on hover interaction
+pointHoverBorderColor: '#fff'
+}]
+},
+options: {
+responsive: true,
+maintainAspectRatio: false,
+plugins: {
+legend: { display: false }
+},
+scales: {
+y: {
+min: 37.5,
+max: 42.0,
+title: { display: true, text: 'Measured Value (°C)', font: { weight: 'bold' } },
+grid: { color: 'rgba(0, 0, 0, 0.05)' }
+},
+x: {
+title: { display: true, text: 'Days Post-Infection Exposure Timeline', font: { weight: 'bold' } },
+grid: { color: 'rgba(0, 0, 0, 0.05)' }
+}
+},
+// Capture element selections on click events
+onClick: (event, activeElements) => {
+if (activeElements.length > 0) {
+const traceIndex = activeElements[0].index;
+const targetedDay = operationalDays[traceIndex];
+
+const trueTemp = getTemperature(targetedDay);
+const calculatedDeriv = getDerivative(targetedDay);
+const generatedExplainerText = generateInterpretation(targetedDay, calculatedDeriv, trueTemp);
+
+// Reveal UI updates inside analytical readout card element
+document.getElementById('panelPrompt').classList.add('hidden');
+document.getElementById('panelOutput').classList.remove('hidden');
+
+document.getElementById('outDay').innerText = `Day ${targetedDay} Observation`;
+document.getElementById('outTemp').innerText = `${trueTemp.toFixed(2)} °C`;
+
+const prefixSign = calculatedDeriv >= 0 ? '+' : '';
+const derivField = document.getElementById('outDeriv');
+derivField.innerText = `${prefixSign}${calculatedDeriv.toFixed(3)} °C/day`;
+
+// Dynamically balance warning colors relative to reading severity rates
+if (calculatedDeriv > 0.2) {
+derivField.className = "text-sm font-mono font-bold text-red-500";
+} else if (calculatedDeriv > 0) {
+derivField.className = "text-sm font-mono font-bold text-amber-500";
+} else {
+derivField.className = "text-sm font-mono font-bold text-emerald-500";
+}
+
+document.getElementById('outExplainer').innerHTML = generatedExplainerText;
+}
+}
+}
+});
+</script>
+</body>
+</html>
